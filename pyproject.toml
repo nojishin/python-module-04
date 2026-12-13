@@ -26,6 +26,7 @@ ignore = [
     "D", # docstrings not required by the subject
     "INP001", # exercise dirs are standalone scripts, no __init__.py
     "S311", # subject requires random; no security use
+    "PTH123", # subject allows only open(); pathlib is not authorized
 ]
 unfixable = [
     "F401", # unused import
