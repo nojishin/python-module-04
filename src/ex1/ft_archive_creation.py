@@ -61,17 +61,7 @@ def recover(path: str) -> str | None:
     return content
 
 
-def main() -> None:
-    argc = len(sys.argv)
-    if argc != EXPECTED_ARGC:
-        print("Usage: ft_ancient_creation.py <file>")
-        return
-    print("=== Cyber Archives Recovery & Preservation ===")
-
-    content = recover(sys.argv[1])
-    if content is None:
-        return
-
+def preserve(content: str) -> None:
     print("Transform data:")
     transformed = transform(content)
     print_content(transformed)
@@ -98,6 +88,18 @@ def main() -> None:
         print("Data not saved.")
         return
     print(f"Data saved in file '{write_path}'.")
+
+
+def main() -> None:
+    argc = len(sys.argv)
+    if argc != EXPECTED_ARGC:
+        print("Usage: ft_ancient_creation.py <file>")
+        return
+    print("=== Cyber Archives Recovery & Preservation ===")
+    content = recover(sys.argv[1])
+    if content is None:
+        return
+    preserve(content)
 
 
 if __name__ == "__main__":
