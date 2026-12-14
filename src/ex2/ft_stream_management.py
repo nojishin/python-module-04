@@ -46,11 +46,20 @@ def print_error(message: str) -> None:
     print(f"[STDERR] {message}", file=sys.stderr)
 
 
+def read_line(prompt: str) -> str:
+    sys.stdout.write(prompt)
+    sys.stdout.flush()
+    line = sys.stdin.readline()
+    if line == "":
+        raise EOFError
+    return line.removesuffix("\n")
+
+
 def recover(path: str) -> str | None:
     try:
         path.encode()
     except UnicodeEncodeError:
-        print_error("Error: file name contains invalid characters")
+        print_error("Error file name contains invalid characters")
         return None
     print(f"Accessing file '{path}'")
 
@@ -76,7 +85,7 @@ def preserve(content: str) -> None:
     print_content(transformed)
 
     try:
-        save_path = input("Enter new file name (or empty): ")
+        save_path = read_line("Enter new file name (or empty): ")
     except (EOFError, KeyboardInterrupt):
         print()
         print("Input cancelled.")
