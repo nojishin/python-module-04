@@ -59,7 +59,7 @@ def recover(path: str) -> str | None:
     try:
         path.encode()
     except UnicodeEncodeError:
-        print_error("Error file name contains invalid characters")
+        print_error("Error reading file name: invalid characters")
         return None
     print(f"Accessing file '{path}'")
 

@@ -32,7 +32,7 @@ def main() -> None:
     try:
         path.encode()
     except UnicodeEncodeError:
-        print("Error: file name contains invalid characters")
+        print("Error reading file name: invalid characters")
         return
     print(f"Accessing file '{path}'")
 
