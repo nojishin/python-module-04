@@ -100,9 +100,9 @@ def main() -> None:
         return
     print("=== Cyber Archives Recovery & Preservation ===")
     content = recover(sys.argv[1])
-    print()
     if content is None:
         return
+    print()
     preserve(content)
 
 
