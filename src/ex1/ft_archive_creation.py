@@ -37,34 +37,40 @@ def save_file(path: str, content: str) -> None:
         f.close()
 
 
-# sys.exit() is not authorized; each error case needs an early return
-def main() -> None:  # noqa: PLR0911
-    argc = len(sys.argv)
-    if argc != EXPECTED_ARGC:
-        print("Usage: ft_ancient_creation.py <file>")
-        return
-    print("=== Cyber Archives Recovery & Preservation ===")
-
-    path = sys.argv[1]
+def recover(path: str) -> str | None:
     try:
         path.encode()
     except UnicodeEncodeError:
         print("Error: file name contains invalid characters")
-        return
+        return None
     print(f"Accessing file '{path}'")
 
     try:
         content = read_file(path)
     except OSError as e:
         print(f"Error opening file '{path}': {e}")
-        return
+        return None
     except UnicodeDecodeError as e:
         print(f"Error reading file '{path}': {e}")
-        return
+        return None
 
     print_content(content)
     print(f"File '{path}' closed.")
     print()
+
+    return content
+
+
+def main() -> None:
+    argc = len(sys.argv)
+    if argc != EXPECTED_ARGC:
+        print("Usage: ft_ancient_creation.py <file>")
+        return
+    print("=== Cyber Archives Recovery & Preservation ===")
+
+    content = recover(sys.argv[1])
+    if content is None:
+        return
 
     print("Transform data:")
     transformed = transform(content)
