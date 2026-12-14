@@ -13,6 +13,14 @@ def read_file(file: str) -> str:
         f.close()
 
 
+def print_content(content: str) -> None:
+    print("---\n")
+    print(content, end="")
+    if content and not content.endswith("\n"):
+        print()
+    print("\n---")
+
+
 def main() -> None:
     argc = len(sys.argv)
     if argc != EXPECTED_ARGC:
@@ -20,29 +28,25 @@ def main() -> None:
         return
     print("=== Cyber Archives Recovery ===")
 
-    file = sys.argv[1]
+    path = sys.argv[1]
     try:
-        file.encode()
+        path.encode()
     except UnicodeEncodeError:
         print("Error: file name contains invalid characters")
         return
-    print(f"Accessing file '{file}'")
+    print(f"Accessing file '{path}'")
 
     try:
-        content = read_file(file)
+        content = read_file(path)
     except OSError as e:
-        print(f"Error opening file '{file}': {e}")
+        print(f"Error opening file '{path}': {e}")
         return
     except UnicodeDecodeError as e:
-        print(f"Error reading file '{file}': {e}")
+        print(f"Error reading file '{path}': {e}")
         return
 
-    print("---")
-    print(content, end="")
-    if content and not content.endswith("\n"):
-        print()
-    print("---")
-    print(f"File '{file}' closed.")
+    print_content(content)
+    print(f"File '{path}' closed.")
 
 
 if __name__ == "__main__":
