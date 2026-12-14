@@ -60,7 +60,6 @@ def recover(path: str) -> str | None:
 
     print_content(content)
     print(f"File '{path}' closed.")
-    print()
 
     return content
 
@@ -101,6 +100,7 @@ def main() -> None:
         return
     print("=== Cyber Archives Recovery & Preservation ===")
     content = recover(sys.argv[1])
+    print()
     if content is None:
         return
     preserve(content)
