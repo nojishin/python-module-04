@@ -41,21 +41,26 @@ def save_file(path: str, content: str) -> None:
         f.close()
 
 
+def print_error(message: str) -> None:
+    sys.stdout.flush()
+    print(f"[STDERR] {message}", file=sys.stderr)
+
+
 def recover(path: str) -> str | None:
     try:
         path.encode()
     except UnicodeEncodeError:
-        print("Error: file name contains invalid characters")
+        print_error("Error: file name contains invalid characters")
         return None
     print(f"Accessing file '{path}'")
 
     try:
         content = read_file(path)
     except OSError as e:
-        print(f"Error opening file '{path}': {e}")
+        print_error(f"Error opening file '{path}': {e}")
         return None
     except UnicodeDecodeError as e:
-        print(f"Error reading file '{path}': {e}")
+        print_error(f"Error reading file '{path}': {e}")
         return None
 
     print_content(content)
@@ -77,7 +82,7 @@ def preserve(content: str) -> None:
         print("Input cancelled.")
         return
     except UnicodeDecodeError as e:
-        print(f"Error reading input: {e}")
+        print_error(f"Error reading input: {e}")
         return
 
     if not save_path:
@@ -88,7 +93,7 @@ def preserve(content: str) -> None:
     try:
         save_file(save_path, transformed)
     except (OSError, ValueError) as e:
-        print(f"Error opening file '{save_path}': {e}")
+        print_error(f"Error opening file '{save_path}': {e}")
         print("Data not saved.")
         return
     print(f"Data saved in file '{save_path}'.")
