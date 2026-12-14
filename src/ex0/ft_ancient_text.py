@@ -4,9 +4,9 @@ import typing
 EXPECTED_ARGC = 2
 
 
-def read_file(file: str) -> str:
+def read_file(path: str) -> str:
     # subject forbids `with` before ex3; file is closed in finally
-    f: typing.IO[str] = open(file)  # noqa: SIM115
+    f: typing.IO[str] = open(path)  # noqa: SIM115
     try:
         return f.read()
     finally:
