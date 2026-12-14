@@ -102,7 +102,7 @@ def preserve(content: str) -> None:
 def main() -> None:
     argc = len(sys.argv)
     if argc != EXPECTED_ARGC:
-        print("Usage: ft_archive_creation.py <file>")
+        print("Usage: ft_stream_management.py <file>")
         return
     print("=== Cyber Archives Recovery & Preservation ===")
     content = recover(sys.argv[1])
